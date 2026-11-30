@@ -69,8 +69,10 @@ function App() {
 
       setRecordingStatus("Connecting...");
 
+      const wsBaseUrl = import.meta.env.VITE_API_URL.replace(/^http/, "ws");
+
       const websocket = new WebSocket(
-        `ws://127.0.0.1:8000/ws/transcribe?language=${encodeURIComponent(language)}`
+        `${wsBaseUrl}/ws/transcribe?language=${encodeURIComponent(language)}`
       );
 
       websocketRef.current = websocket;
@@ -173,7 +175,7 @@ function App() {
       }
 
       const response = await fetch(
-        "http://127.0.0.1:8000/transcriptions/",
+        `${import.meta.env.VITE_API_URL}/transcriptions/`,
         {
           method: "POST",
           headers: {

@@ -1,26 +1,16 @@
 import axios from "axios";
 
 const API = axios.create({
-  baseURL: "http://127.0.0.1:8000",
+  baseURL: import.meta.env.VITE_API_URL,
 });
 
-export const getTranscriptions = async () => {
-  const response = await API.get("/transcriptions/");
-  return response.data;
-};
+export const getTranscriptions = async () =>
+  (await API.get("/transcriptions/")).data;
 
-export const updateTranscription = async (id, updatedData) => {
-  const response = await API.put(
-    `/transcriptions/${id}`,
-    updatedData
-  );
+export const deleteTranscription = async (id) =>
+  (await API.delete(`/transcriptions/${id}`)).data;
 
-  return response.data;
-};
-
-export const deleteTranscription = async (id) => {
-  const response = await API.delete(`/transcriptions/${id}`);
-  return response.data;
-};
+export const updateTranscription = async (id, updatedData) =>
+  (await API.put(`/transcriptions/${id}`, updatedData)).data;
 
 export default API;
